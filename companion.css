@@ -1,0 +1,74 @@
+.companion[hidden]{display:none!important}
+.companion{
+  margin:14px 0 0;border:1px solid #e1ccd7;border-radius:22px;overflow:hidden;
+  background:linear-gradient(135deg,#fffaf4 10%,#f3e5ed 100%);
+  box-shadow:0 6px 18px #5134430e;
+}
+.companion-copy{display:flex;align-items:center;gap:10px;padding:12px 16px 7px}
+.companion-copy .grow{min-width:0}
+.companion-name{display:flex;align-items:center;gap:7px;font-weight:800;color:#61334e}
+.companion-name small{font-size:13px!important;color:#745d6d;font-weight:600}
+.companion-message{margin:2px 0 0;color:#473447;font-size:15px;line-height:1.55;min-height:24px}
+.companion-talk{flex:none;padding:7px 11px;border:1px solid #d8bdcb;background:#fff8f4;color:#683650;border-radius:20px;font-weight:700;font-size:14px;min-height:40px}
+.companion-stage{
+  position:relative;height:156px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 110%,#ddbacb 0,transparent 65%);
+}
+.companion-stage::before{
+  content:"";position:absolute;bottom:9px;inset-inline:12px;height:1px;
+  background:linear-gradient(90deg,transparent,#bc90a8 15%,#bc90a8 85%,transparent);
+}
+.companion-artbox{position:absolute;inset:4px 0 8px;display:grid;place-items:center}
+.companion-art{
+  width:132px;height:140px;display:block;padding:0;border:0;background:transparent;
+  filter:drop-shadow(0 7px 4px #593c5019);cursor:pointer;
+  transform-origin:50% 92%;
+}
+.companion-art svg{width:100%;height:100%;display:block;overflow:visible}
+.companion-art:focus-visible{outline:3px solid #8c4c6c;outline-offset:3px;border-radius:16px}
+.companion.is-reacting .companion-art{animation:mochi-cheer .7s ease-in-out}
+.companion[data-mood="exercise"] .companion-art{animation:mochi-lift 2.6s ease-in-out infinite}
+.companion[data-mood="rest"] .companion-art,
+.companion[data-mood="yogaDone"] .companion-art{animation:mochi-breathe 3.5s ease-in-out infinite}
+.companion[data-mood="done"] .companion-art,
+.companion[data-mood="waterGoal"] .companion-art{animation:mochi-hop 1.2s ease-in-out infinite}
+.companion[data-mood="pain"] .companion-art{animation:mochi-comfort 3s ease-in-out infinite}
+@keyframes mochi-lift{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
+@keyframes mochi-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.018)}}
+@keyframes mochi-hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-8px)}65%{transform:translateY(0)}}
+@keyframes mochi-comfort{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+@keyframes mochi-cheer{0%,100%{transform:translateY(0) rotate(0)}38%{transform:translateY(-9px) rotate(-4deg)}72%{transform:translateY(-2px) rotate(3deg)}}
+.yoga-task{background:linear-gradient(135deg,#fffdfa,#f8f1f6)}
+.yoga-task h2{margin-bottom:10px}
+.yoga-check{display:flex!important;align-items:center;gap:12px;margin:0!important;padding:12px 14px;border:1px solid #dfcbd5;border-radius:14px;background:#fffdfa;cursor:pointer}
+.yoga-check input{width:24px!important;height:24px!important;margin:0;accent-color:#713352;flex:none}
+.yoga-check span{font-size:15px;font-weight:750;color:#493344}
+@media(prefers-reduced-motion:reduce){
+  .companion-art,.companion.is-reacting .companion-art{animation:none!important}
+}
+/* Compact sidekick card below the active workout, clear of the page header. */
+.companion{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;margin:16px 0 0;
+  border-color:#dbc6ce;background:linear-gradient(115deg,#fffdfa 0%,#f7edf1 68%,#eee0e7 100%);
+  box-shadow:0 10px 24px #3b26320e,0 2px 5px #3b263208}
+.companion-copy{grid-column:1;grid-row:1;gap:12px;padding:16px 18px}
+.companion-name{font-weight:850;color:#472c3c;font-size:16px}
+.companion-message{margin:4px 0 0;color:#493744}
+.companion-talk{padding:8px 12px;border-color:#d4bdc8;background:#fffdfa;color:#5d334a;border-radius:14px;
+  font-weight:750;font-size:13px;box-shadow:0 2px 5px #3924310b}
+.companion-stage{grid-column:2;grid-row:1;height:136px;background:radial-gradient(ellipse at 52% 100%,#d5bac6 0,transparent 68%)}
+.companion-stage::before{inset-inline:16px;background:linear-gradient(90deg,transparent,#ad8b9b 18%,#ad8b9b 82%,transparent)}
+.companion-art{width:120px;height:132px;filter:drop-shadow(0 8px 5px #49334224)}
+.streak-pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 11px;border:1px solid #eed9b366;
+  border-radius:99px;background:#ffffff15;color:#fff8ed;font-size:14px;font-variant-numeric:tabular-nums}
+.streak-pill span{font-size:16px}
+@media(max-width:420px){
+  .companion{grid-template-columns:minmax(0,1fr) 112px;border-radius:19px}
+  .companion-copy{gap:8px;padding:12px}
+  .companion-name{font-size:15px;flex-wrap:wrap;gap:2px 6px}
+  .companion-name small{font-size:12px!important}
+  .companion-message{font-size:14px;line-height:1.45}
+  .companion-talk{padding:7px 9px;min-height:40px;font-size:12px}
+  .companion-stage{height:124px}
+  .companion-art{width:108px;height:120px}
+  .streak-pill{font-size:12px;padding:6px 8px}
+}
