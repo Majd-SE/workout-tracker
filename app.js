@@ -324,6 +324,7 @@ function render(){
     planOf(cur).kind==='rest'?'rest':
     p.pct===100?'done':'exercise';
   window.MochiCompanion?.context({enabled:db.profile.companion!==false,tab,mode,yoga:r.yoga});
+  window.WaterPush?.refresh();
 }
 function companionSay(key){window.MochiCompanion?.say(key)}
 
@@ -462,6 +463,8 @@ function renderTips(){
     '<label for="p-goal">هدف المي اليومي (مل)</label><input class="field" id="p-goal" data-change="goal" type="number" min="500" max="6000" step="250" value="'+db.goal+'">'+
     '<label><input type="checkbox" data-change="timer" '+(p.restTimer?'checked':'')+'> تشغيل عداد الراحة تلقائياً</label>'+
     '<label><input type="checkbox" data-change="companion" '+(p.companion!==false?'checked':'')+'> إظهار موتشي المتحركة</label></section>';
+  h+='<section class="card"><h2>إشعارات المي</h2><p class="sub" id="water-push-status" role="status">جاري تجهيز خدمة الإشعارات…</p>'+
+    '<button class="btn" id="water-push-button" data-act="waterPush" disabled>تفعيل إشعارات المي</button></section>';
   h+='<section class="card"><h2>تنزيل بياناتك</h2><p class="sub">التقرير المقروء مناسب للعرض والمشاركة. نسخة JSON مخصصة لاسترجاع بياناتك داخل التطبيق.</p>'+ 
     '<div class="wbtns"><button class="btn" data-act="exportReadable">تنزيل تقرير مقروء</button><button class="btn soft" data-act="export">نسخة استرجاع JSON</button><button class="btn soft" data-act="import">استرجاع نسخة</button></div>'+ 
     '<input type="file" id="file" accept="application/json,.json" class="hidden"></section>';
@@ -613,6 +616,7 @@ document.addEventListener('click',e=>{
     case 'restStop':stopRest();break;
     case 'export':downloadBackup();break;
     case 'exportReadable':downloadReadableReport();break;
+    case 'waterPush':window.WaterPush?.toggle();break;
     case 'exportRaw':exportRaw();break;
     case 'reloadStore':reloadStore();break;
     case 'resetAll':resetAll();break;
