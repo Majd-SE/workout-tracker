@@ -1,0 +1,50 @@
+name: Water reminders
+
+on:
+  schedule:
+    # The reminder slots all fall on quarter-hours in Asia/Amman.
+    - cron: '0,15,30,45 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: water-reminders
+  cancel-in-progress: false
+
+jobs:
+  send-water-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check whether a reminder is due
+        id: due
+        run: node tools/send-water-reminder.mjs check
+
+      - name: Restore sent marker
+        id: marker
+        if: steps.due.outputs.due == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .water-reminder-marker
+          key: ${{ steps.due.outputs.key }}
+
+      - name: Send water reminder
+        if: steps.due.outputs.due == 'true' && steps.marker.outputs.cache-hit != 'true'
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: node tools/send-water-reminder.mjs send
+
+      - name: Save sent marker
+        if: steps.due.outputs.due == 'true' && steps.marker.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .water-reminder-marker
+          key: ${{ steps.due.outputs.key }}
