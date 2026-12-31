@@ -1,5 +1,5 @@
-const V = 'workout-v15';
-const FILES = ['./', './index.html', './app.js', './poses.js', './mochi-poses.js', './companion.js', './companion.css', './assets/mochi/reference.png', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png']
+const V = 'workout-v17';
+const FILES = ['./', './index.html', './app.js', './poses.js', './mochi-poses.js', './companion.js', './companion.css', './water-push.js', './assets/mochi/reference.png', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png']
   .map(file => new URL(file, self.registration.scope).href);
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
